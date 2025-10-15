@@ -1,0 +1,76 @@
+{
+  "llm": {
+    "provider": "openai",
+    "model_name": "gpt-3.5-turbo",
+    "temperature": 0.1,
+    "max_tokens": 2000,
+    "timeout": 30
+  },
+  "embeddings": {
+    "model_name": "all-MiniLM-L6-v2",
+    "device": "cpu"
+  },
+  "text_splitter": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "separators": ["\n\n", "\n", " ", ""],
+    "use_semantic_chunking": true
+  },
+  "vector_store": {
+    "persist_directory": "./data/chroma_db",
+    "collection_name": "company_docs"
+  },
+  "retrieval": {
+    "default_k": 4,
+    "max_k": 10,
+    "score_threshold": 1.5,
+    "enable_query_expansion": true,
+    "enable_reranking": true,
+    "similarity_search_k": 4,
+    "search_type": "similarity"
+  },
+  "summarization": {
+    "max_tokens": 500,
+    "temperature": 0.3,
+    "include_sources": true,
+    "default_type": "brief"
+  },
+  "caching": {
+    "enabled": true,
+    "max_size": 1000,
+    "default_ttl": 3600,
+    "cleanup_interval": 300,
+    "cache_queries": true,
+    "cache_embeddings": true,
+    "cache_llm_responses": true
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "standard",
+    "include_performance": true,
+    "include_agent_trace": true,
+    "log_file": "rag_system.log"
+  },
+  "multi_agent": {
+    "enabled": true,
+    "agents": {
+      "retrieval_agent": {
+        "enabled": true,
+        "priority": 1
+      },
+      "summarizer_agent": {
+        "enabled": true,
+        "priority": 2
+      }
+    },
+    "orchestration": {
+      "request_tracing": true,
+      "performance_monitoring": true,
+      "error_handling": "graceful"
+    }
+  },
+  "data": {
+    "documents_directory": "./data",
+    "supported_extensions": [".txt", ".md"]
+  }
+}
